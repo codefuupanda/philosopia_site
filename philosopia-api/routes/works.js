@@ -14,7 +14,6 @@ router.get('/', async (req, res) => {
             const p = philById.get(w.philosopherId);
             return {
                 ...withFlatAliases('work', w),
-                _id: w.id, // legacy key compat (frontend uses _id for React keys)
                 philosopher: p
                     ? withFlatAliases('philosopher', { id: p.id, name: p.name, imageUrl: p.imageUrl })
                     : null,

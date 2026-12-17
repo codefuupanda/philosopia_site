@@ -25,8 +25,8 @@ const dedup = (list) => {
   const unique = [];
   const seen = new Set();
   for (const p of list) {
-    if (!seen.has(p.id || p._id)) {
-      seen.add(p.id || p._id);
+    if (!seen.has(p.id)) {
+      seen.add(p.id);
       unique.push(p);
     }
   }

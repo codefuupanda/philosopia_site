@@ -68,7 +68,7 @@ const ArtAndPhiloPage = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {artworks.map((work) => (
-                    <div key={work._id} className="bg-card rounded-lg overflow-hidden shadow-xl border border-amber-500 hover:border-primary/50 transition-all duration-300 flex flex-col">
+                    <div key={work.id} className="bg-card rounded-lg overflow-hidden shadow-xl border border-amber-500 hover:border-primary/50 transition-all duration-300 flex flex-col">
                         <div className="relative aspect-[4/3] bg-muted overflow-hidden group">
                             {work.status === 'copyrighted' ? (
                                 <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-muted">

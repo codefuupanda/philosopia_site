@@ -8,9 +8,7 @@ const router = express.Router();
 // @access  Public
 router.get('/', async (req, res) => {
     try {
-        const artworks = await listByType('artwork');
-        // _id: legacy key compat (frontend uses _id for React keys)
-        res.json(artworks.map((a) => ({ ...a, _id: a.id })));
+        res.json(await listByType('artwork'));
     } catch (error) {
         console.error(error);
         res.status(500).json({ message: 'Server Error' });

@@ -84,7 +84,7 @@ The repository layer (`philosopia-api/db/`):
 - **`aliases.js`** — `withFlatAliases()` / `withFlatAliasesList()`: derives the legacy flat keys from nested `{ en, he }` so the frontend needed zero changes after the migration.
 - **`philosopherGraph.js`** — the knowledge graph (below).
 
-All Mongo-era response JSON shapes were preserved, verified endpoint-by-endpoint. Known leftover: `quotes.js`/`works.js`/`artworkRoutes.js` add a synthetic `_id: item.id` for frontend compatibility — safe to drop once the frontend uses `id` directly.
+All Mongo-era response JSON shapes were preserved, verified endpoint-by-endpoint. The one deliberate break: the Mongo-era synthetic `_id` (`_id: item.id` on artworks/works/quotes, `_id: username` on the auth login/register responses) was dropped 2026-12-17 — the frontend keys on `id` everywhere. Don't reintroduce `_id`.
 
 ### Knowledge graph (`db/philosopherGraph.js`, added 2026-07-10)
 
@@ -275,7 +275,7 @@ VITE_API_BASE_URL=/api
 - Admin: full CRUD for all entities, image upload, rich-text editor.
 - UX: mobile navbar (hamburger + drawer), framer-motion page transitions, school/concept-filtered timeline.
 - Analytics: wire `tracker.event()` on meaningful interactions, CSV export, surface referrer data.
-- Technical: component tests for key pages, SEO (`react-helmet-async`, JSON-LD), OG images, PWA, error boundary, `/api/v1/` versioning, drop the synthetic `_id` compat field once the frontend uses `id`.
+- Technical: component tests for key pages, SEO (`react-helmet-async`, JSON-LD), OG images, PWA, error boundary, `/api/v1/` versioning.
 
 ---
 

@@ -30,7 +30,6 @@ router.post('/login', authLimiter, async (req, res) => {
 
         if (user && (await bcrypt.compare(password, user.password))) {
             res.json({
-                _id: user.username, // legacy key compat (was the Mongo ObjectId)
                 username: user.username,
                 token: generateToken(user.username),
             });
@@ -67,7 +66,6 @@ router.post('/register', authLimiter, protect, requireAdmin, async (req, res) =>
         const user = await putUser({ username: trimmedUsername, passwordHash, role: 'admin' });
 
         res.status(201).json({
-            _id: user.username,
             username: user.username,
             token,
         });
